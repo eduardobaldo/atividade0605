@@ -1,0 +1,22 @@
+@startuml
+start
+
+:Listar sessões disponíveis;
+:Selecionar sessão;
+:Informar quantidade de ingressos;
+
+if (Sessão existe?) then (não)
+    :Exibir erro: sessão não encontrada;
+    stop
+endif
+
+if (Quantidade <= 0?) then (sim)
+    :Exibir erro: quantidade inválida;
+    stop
+endif
+
+:Salvar venda no banco de dados;
+:Exibir confirmação da venda;
+
+stop
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+
+actor "Funcionário/\nAdministrador" as Admin
+actor "Espectador" as Esp
+
+rectangle "Sistema de Rede de Cinemas" {
+    usecase "Cadastrar Unidade" as UC1
+    usecase "Listar Unidades" as UC2
+    usecase "Cadastrar Filme" as UC3
+    usecase "Listar Filmes" as UC4
+    usecase "Consultar Filmes por Gênero" as UC5
+    usecase "Criar Sessão" as UC6
+    usecase "Listar Sessões por Unidade" as UC7
+    usecase "Registrar Venda de Ingressos" as UC8
+    usecase "Consultar Ingressos por Sessão" as UC9
+    usecase "Consultar Ingressos por Unidade" as UC10
+    usecase "Consultar Ingressos por Filme" as UC11
+}
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+Admin --> UC9
+Admin --> UC10
+Admin --> UC11
+
+Esp --> UC4
+Esp --> UC5
+Esp --> UC7
+@enduml

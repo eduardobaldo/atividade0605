@@ -1,0 +1,38 @@
+@startuml
+class Unidade {
+    + id: int
+    + nome: str
+    + cidade: str
+    + estado: str
+    + bairro: str
+    + num_salas: int
+}
+
+class Filme {
+    + id: int
+    + titulo: str
+    + duracao: int
+    + classificacao: str
+    + genero: str
+    + sinopse: str
+}
+
+class Sessao {
+    + id: int
+    + unidade_id: int
+    + filme_id: int
+    + data: str
+    + horario: str
+    + sala: int
+}
+
+class VendaIngresso {
+    + id: int
+    + sessao_id: int
+    + quantidade: int
+}
+
+Unidade "1" -- "0..*" Sessao : sedia
+Filme "1" -- "0..*" Sessao : exibido em
+Sessao "1" -- "0..*" VendaIngresso : gera
+@enduml

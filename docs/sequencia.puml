@@ -1,0 +1,23 @@
+@startuml
+actor Funcionario
+participant CinemaView
+participant VendaController
+participant VendaService
+participant VendaRepository
+
+Funcionario -> CinemaView: solicita_registro_venda()
+CinemaView -> VendaController: request_registrar(sessao_id, quantidade)
+VendaController -> VendaService: registrar_venda(sessao_id, quantidade)
+VendaService -> VendaRepository: salvar(venda)
+VendaRepository --> VendaService: ok
+
+alt Venda salva com sucesso
+    VendaService --> VendaController: ok
+    VendaController --> CinemaView: {"mensagem": "Venda registrada com sucesso!"}
+    CinemaView --> Funcionario: exibe mensagem
+else Quantidade inválida
+    VendaService --> VendaController: ValueError
+    VendaController --> CinemaView: {"erro": "Quantidade inválida..."}
+    CinemaView --> Funcionario: exibe erro
+end
+@enduml
